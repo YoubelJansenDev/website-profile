@@ -107,15 +107,15 @@
   .tool img { width: 44px; height: 44px; margin: 0 auto 12px; object-fit: contain; }
   .tool span { font-size: .9rem; font-weight: 500; }
 
-  /* Proyek (Grid 2x2 untuk 4 karya) */
-  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  /* Proyek (3 di atas, 1 di bawah) */
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
   .project {
     display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line);
     border-radius: 18px; overflow: hidden; text-decoration: none; transition: border-color .15s, transform .15s;
   }
   .project:hover { border-color: var(--blue-bright); transform: translateY(-3px); }
-  .project .thumb { height: 220px; background: var(--blue); display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
-  .project .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .project .thumb { height: 190px; background: var(--blue); display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .project .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .project .thumb b { color: #fff; font: 700 1.3rem 'Sora', sans-serif; padding: 0 16px; text-align: center; }
   .project .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .project h3 { font-size: 1.1rem; font-weight: 700; }
@@ -165,7 +165,6 @@
     .hero { padding: 40px 0 56px; }
     .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
     .photo { max-width: 280px; }
-    .projects { grid-template-columns: 1fr; }
     .intern { grid-template-columns: 1fr; }
     .facts { position: static; }
     .role-card { padding: 24px; }
@@ -338,23 +337,23 @@
     },
     {
       title: 'Pengajuan Cuti Karyawan',
-      image: 'cuti-karyawan.png', // <-- Tinggal ganti sesuai nama file gambar kamu
+      image: 'cuti-karyawan.png',
       desc: 'Aplikasi SaaS multi-tenant untuk manajemen cuti karyawan. Banyak perusahaan bisa mendaftar dengan data yang terisolasi penuh.',
       tags: ['React', 'Express.js', 'PostgreSQL'],
       repo: 'https://github.com/YoubelJansenDev/website-pengajuan-cuti-karyawan'
     },
     {
       title: 'SmashArena',
-      image: 'smasharena.png', // <-- Tinggal ganti sesuai nama file gambar kamu
+      image: 'smasharena.png',
       desc: 'Aplikasi booking lapangan badminton dan sewa alat online untuk GOR UMKM, lengkap dengan verifikasi pesanan oleh admin.',
       tags: ['Nuxt.js', 'Laravel', 'MySQL'],
       repo: 'https://github.com/YoubelJansenDev/website-sewa-lapangan-badminton'
     },
     {
       title: 'Booking Klinik',
-      image: 'booking-klinik.png', // <-- Tinggal ganti sesuai nama file gambar kamu
+      image: 'booking-klinik.png', // <-- Ganti dengan nama file screenshot Booking Klinik kamu
       desc: 'Aplikasi reservasi jadwal dokter dan pendaftaran pasien klinik secara online, lengkap dengan manajemen antrean dan jadwal praktik.',
-      tags: ['Laravel', 'Tailwind', 'MySQL'], // <-- Sesuaikan tech stack proyek Booking Klinik kamu
+      tags: ['Next.js', 'Golang', 'Postgres'], // <-- Sesuaikan tech stack kamu
       repo: 'https://github.com/YoubelJansenDev/website-booking-dokter' // <-- Ganti dengan link repo GitHub kamu
     }
   ];
