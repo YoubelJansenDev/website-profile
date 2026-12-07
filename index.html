@@ -107,7 +107,7 @@
   .tool img { width: 44px; height: 44px; margin: 0 auto 12px; object-fit: contain; }
   .tool span { font-size: .9rem; font-weight: 500; }
 
-  /* Proyek (3 di atas, 1 di bawah) */
+  /* Proyek */
   .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
   .project {
     display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line);
@@ -351,10 +351,17 @@
     },
     {
       title: 'Booking Klinik',
-      image: 'booking-klinik.png', // <-- Ganti dengan nama file screenshot Booking Klinik kamu
+      image: 'booking-klinik.png',
       desc: 'Aplikasi reservasi jadwal dokter dan pendaftaran pasien klinik secara online, lengkap dengan manajemen antrean dan jadwal praktik.',
-      tags: ['Next.js', 'Golang', 'Postgres'], // <-- Sesuaikan tech stack kamu
-      repo: 'https://github.com/YoubelJansenDev/website-booking-dokter' // <-- Ganti dengan link repo GitHub kamu
+      tags: ['Next.js', 'Golang', 'PostgreSQL'],
+      repo: 'https://github.com/YoubelJansenDev/website-booking-dokter'
+    },
+    {
+      title: 'LAYAR. — Website Bioskop',
+      image: 'layar-bioskop.png', // <-- Ganti dengan nama file screenshot bioskop kamu
+      desc: 'Website pemesanan tiket bioskop online dengan alur lengkap mulai dari katalog film & jadwal tayang, pemilihan kursi, pesan makanan & minuman, hingga penerbitan tiket.',
+      tags: ['Next.js', 'Golang', 'PostgreSQL'],
+      repo: 'https://github.com/YoubelJansenDev/bioskop-go-project' // <-- Ganti dengan link repo GitHub kamu
     }
   ];
   // =================================
