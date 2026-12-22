@@ -10,17 +10,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #080708;
-    --surface: #121011;
-    --surface-2: #191516;
-    --coral: #e9533f;
-    --coral-hover: #f26552;
-    --crimson: #8f1222;
-    --text: #f5efec;
-    --text-2: #cfc2be;
-    --muted: #988b87;
-    --border: rgba(255, 240, 235, .09);
-    --border-strong: rgba(255, 240, 235, .18);
+    --bg: #060a10;
+    --surface: #0c131d;
+    --surface-2: #121d2b;
+    --accent: #38bdf8;
+    --accent-hover: #5ccbff;
+    --accent-deep: #0284c7;
+    --text: #f0f7ff;
+    --text-2: #bdd0e4;
+    --muted: #849bb3;
+    --border: rgba(186, 230, 253, .11);
+    --border-strong: rgba(186, 230, 253, .22);
     --radius: 18px;
     --max: 1120px;
   }
@@ -32,8 +32,8 @@
     font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     background-color: var(--bg);
     background-image:
-      radial-gradient(ellipse 55% 40% at 15% 0%, rgba(145, 16, 30, .28) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 35% at 88% 85%, rgba(120, 14, 26, .16) 0%, transparent 70%);
+      radial-gradient(ellipse 58% 42% at 15% 0%, rgba(56, 189, 248, .24) 0%, transparent 70%),
+      radial-gradient(ellipse 44% 38% at 88% 85%, rgba(14, 165, 233, .16) 0%, transparent 70%);
     background-attachment: fixed;
     color: var(--text);
     line-height: 1.65;
@@ -42,13 +42,13 @@
   h1, h2, h3 { font-family: 'Sora', 'DM Sans', system-ui, sans-serif; line-height: 1.18; letter-spacing: -0.025em; }
   a { color: inherit; }
   img { max-width: 100%; display: block; }
-  :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 8px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
   .wrap { width: min(var(--max), 100% - 36px); margin-inline: auto; }
 
   /* Navigasi */
   header.nav {
     position: sticky; top: 0; z-index: 30;
-    background: rgba(11, 9, 10, .78);
+    background: rgba(6, 11, 18, .78);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
@@ -60,10 +60,10 @@
   }
   .brand-mark {
     width: 34px; height: 34px; border-radius: 9px;
-    background: var(--coral); color: #fff;
+    background: linear-gradient(135deg, #56ccf2, #0ea5e9); color: #041320;
     display: grid; place-items: center;
     font-weight: 800; font-size: .85rem; letter-spacing: -.03em;
-    box-shadow: 0 6px 18px rgba(233, 83, 63, .32);
+    box-shadow: 0 6px 18px rgba(56, 189, 248, .35);
   }
   .brand small { display: block; font-size: .72rem; font-weight: 400; color: var(--muted); line-height: 1.1; }
   .nav-center { display: flex; align-items: center; gap: 6px; }
@@ -76,17 +76,17 @@
   .nav-cta {
     display: inline-flex; align-items: center; gap: 8px;
     text-decoration: none; font-size: .88rem; font-weight: 600;
-    background: var(--coral); color: #fff;
+    background: linear-gradient(135deg, #5ccbff, #38bdf8); color: #041320;
     padding: 10px 18px; border-radius: 10px;
     transition: background .15s, transform .15s, box-shadow .15s;
   }
-  .nav-cta:hover { background: var(--coral-hover); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(233, 83, 63, .3); }
+  .nav-cta:hover { background: linear-gradient(135deg, #7dd3fc, #5ccbff); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(56, 189, 248, .35); }
 
   /* Halaman (tampilan) */
   .view { display: none; }
   .view.show { display: block; }
 
-  /* Hero dengan efek tirai merah marun (fluted glass) */
+  /* Hero dengan efek kaca biru gradasi (fluted glass) */
   .hero-section { padding: 28px 0 40px; }
   .hero-card {
     position: relative;
@@ -94,18 +94,18 @@
     border-radius: 26px;
     border: 1px solid var(--border);
     padding: 56px 48px 36px;
-    background-color: #100e0f;
+    background-color: #09131f;
     background-image:
-      linear-gradient(96deg, rgba(16, 14, 15, .12) 0%, rgba(16, 14, 15, .08) 40%, rgba(16, 14, 15, .86) 68%, #100e0f 94%),
-      linear-gradient(180deg, rgba(16, 14, 15, .35) 0%, rgba(16, 14, 15, 0) 32%, rgba(16, 14, 15, .94) 95%),
-      radial-gradient(ellipse 60% 72% at 32% 36%, rgba(215, 38, 52, .72) 0%, rgba(126, 14, 28, .52) 45%, rgba(16, 14, 15, 0) 78%),
+      linear-gradient(96deg, rgba(9, 19, 31, .10) 0%, rgba(9, 19, 31, .06) 40%, rgba(9, 19, 31, .84) 68%, #09131f 94%),
+      linear-gradient(180deg, rgba(9, 19, 31, .30) 0%, rgba(9, 19, 31, 0) 32%, rgba(9, 19, 31, .92) 95%),
+      radial-gradient(ellipse 64% 76% at 32% 36%, rgba(125, 211, 252, .72) 0%, rgba(56, 189, 248, .54) 36%, rgba(14, 116, 185, .42) 58%, rgba(9, 19, 31, 0) 80%),
       repeating-linear-gradient(
         90deg,
-        rgba(255, 200, 195, .10) 0px,
-        rgba(176, 22, 38, .32) 12px,
-        rgba(18, 4, 7, .74) 26px,
-        rgba(128, 15, 30, .28) 38px,
-        rgba(255, 200, 195, .10) 48px
+        rgba(224, 242, 254, .18) 0px,
+        rgba(56, 189, 248, .34) 12px,
+        rgba(6, 20, 36, .72) 26px,
+        rgba(14, 165, 233, .28) 38px,
+        rgba(224, 242, 254, .18) 48px
       );
     box-shadow: 0 28px 70px rgba(0, 0, 0, .55);
   }
@@ -119,28 +119,28 @@
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
     font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-    color: #ffd0ca; margin-bottom: 14px;
+    color: #bae6fd; margin-bottom: 14px;
   }
   .eyebrow::before {
     content: ""; width: 8px; height: 8px; border-radius: 50%;
-    background: var(--coral); box-shadow: 0 0 12px var(--coral);
+    background: var(--accent); box-shadow: 0 0 12px var(--accent);
   }
   .hero-title {
     font-size: clamp(2.5rem, 5.4vw, 4.1rem);
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.04;
-    color: #fff5f2;
+    color: #f4faff;
     text-transform: uppercase;
   }
   .hero-title span {
     font-weight: 300;
-    color: rgba(255, 240, 235, .86);
+    color: rgba(224, 242, 254, .86);
   }
   .hero-desc {
     margin-top: 20px;
     font-size: 1.03rem;
-    color: rgba(245, 236, 232, .85);
+    color: rgba(232, 244, 255, .88);
     max-width: 50ch;
   }
   .hero-desc strong { color: #fff; font-weight: 600; }
@@ -155,17 +155,17 @@
   }
   .btn:hover { transform: translateY(-2px); }
   .btn.white {
-    background: #ffffff; color: #120f10;
+    background: #ffffff; color: #071320;
     box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
   }
-  .btn.white:hover { background: #f3e8e5; }
+  .btn.white:hover { background: #e0f2fe; }
   .btn.glass {
-    background: rgba(255, 255, 255, .12);
-    border-color: rgba(255, 255, 255, .2);
-    color: #fff;
+    background: rgba(186, 230, 253, .14);
+    border-color: rgba(186, 230, 253, .28);
+    color: #f0f9ff;
     backdrop-filter: blur(10px);
   }
-  .btn.glass:hover { background: rgba(255, 255, 255, .2); }
+  .btn.glass:hover { background: rgba(186, 230, 253, .24); }
   .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
 
   /* Foto Profil di Sisi Kanan */
@@ -176,21 +176,21 @@
     aspect-ratio: 4 / 5;
     border-radius: 22px;
     overflow: hidden;
-    background: linear-gradient(160deg, #2a1115, #121011);
-    border: 1px solid rgba(255, 235, 230, .14);
-    box-shadow: 0 24px 55px rgba(0, 0, 0, .55), 0 0 40px rgba(176, 22, 38, .18);
+    background: linear-gradient(160deg, #163a5c, #0b1624);
+    border: 1px solid rgba(186, 230, 253, .22);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, .55), 0 0 44px rgba(56, 189, 248, .24);
   }
   .photo::after {
     content: "";
     position: absolute; inset: 0;
-    background: linear-gradient(180deg, transparent 58%, rgba(16, 14, 15, .75) 100%);
+    background: linear-gradient(180deg, transparent 58%, rgba(9, 19, 31, .72) 100%);
     pointer-events: none;
   }
   .photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   .photo .fallback {
     position: absolute; inset: 0; display: none; place-items: center;
     font-family: 'Sora', sans-serif; font-weight: 800; font-size: 4.5rem;
-    color: rgba(255, 240, 235, .9); letter-spacing: -.04em;
+    color: rgba(224, 242, 254, .9); letter-spacing: -.04em;
   }
   .photo.no-img .fallback { display: grid; }
   .photo.no-img img { display: none; }
@@ -208,8 +208,8 @@
     padding: 24px 26px;
     border: 1px solid var(--border);
     background:
-      radial-gradient(circle at 88% 12%, rgba(205, 36, 52, .28) 0%, transparent 62%),
-      rgba(20, 17, 18, .86);
+      radial-gradient(circle at 88% 12%, rgba(56, 189, 248, .30) 0%, transparent 62%),
+      rgba(12, 21, 33, .84);
     backdrop-filter: blur(14px);
     display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
   }
@@ -224,7 +224,7 @@
     border-radius: 18px;
     padding: 24px 26px;
     border: 1px solid var(--border);
-    background: rgba(20, 17, 18, .84);
+    background: rgba(12, 21, 33, .82);
     backdrop-filter: blur(14px);
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -234,9 +234,9 @@
   .hl-item { display: flex; align-items: flex-start; gap: 14px; }
   .hl-icon {
     width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
-    background: rgba(255, 255, 255, .05);
+    background: rgba(56, 189, 248, .08);
     border: 1px solid var(--border);
-    display: grid; place-items: center; color: var(--coral);
+    display: grid; place-items: center; color: var(--accent);
   }
   .hl-icon svg { width: 18px; height: 18px; }
   .hl-item p { font-size: .88rem; color: var(--text-2); line-height: 1.45; }
@@ -248,7 +248,7 @@
   .head .kicker {
     display: inline-block; font-size: .78rem; font-weight: 600;
     letter-spacing: .09em; text-transform: uppercase;
-    color: var(--coral); margin-bottom: 8px;
+    color: var(--accent); margin-bottom: 8px;
   }
   .head h2 { font-size: clamp(1.65rem, 3.2vw, 2.25rem); font-weight: 700; color: #fff; }
   .head p { color: var(--muted); margin-top: 10px; font-size: .98rem; }
@@ -264,7 +264,7 @@
     transition: border-color .18s, transform .18s, background .18s;
   }
   .tool:hover {
-    border-color: rgba(233, 83, 63, .45);
+    border-color: rgba(56, 189, 248, .50);
     background: var(--surface-2);
     transform: translateY(-3px);
   }
@@ -282,13 +282,13 @@
     transition: border-color .18s, transform .18s, box-shadow .18s;
   }
   .project:hover {
-    border-color: rgba(233, 83, 63, .5);
+    border-color: rgba(56, 189, 248, .55);
     transform: translateY(-4px);
     box-shadow: 0 20px 44px rgba(0, 0, 0, .45);
   }
   .project .thumb {
     height: 195px;
-    background: linear-gradient(135deg, #2d0d13, #141112);
+    background: linear-gradient(135deg, #0e2c48, #0c131d);
     display: grid; place-items: center; overflow: hidden;
     border-bottom: 1px solid var(--border);
   }
@@ -301,9 +301,9 @@
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tags span {
     font-size: .76rem; font-weight: 600;
-    background: rgba(233, 83, 63, .13);
-    border: 1px solid rgba(233, 83, 63, .26);
-    color: #ffb4a8;
+    background: rgba(56, 189, 248, .14);
+    border: 1px solid rgba(56, 189, 248, .30);
+    color: #bae6fd;
     padding: 4px 10px; border-radius: 999px;
   }
   .project .go {
@@ -311,7 +311,7 @@
     font-weight: 600; font-size: .88rem; color: #fff; margin-top: 4px;
     transition: color .15s;
   }
-  .project:hover .go { color: var(--coral); }
+  .project:hover .go { color: var(--accent); }
 
   /* Halaman Magang */
   .page-hero {
@@ -319,16 +319,16 @@
     padding: 44px 40px;
     border-radius: 24px;
     border: 1px solid var(--border);
-    background-color: #100e0f;
+    background-color: #09131f;
     background-image:
-      linear-gradient(100deg, rgba(16, 14, 15, .18) 0%, rgba(16, 14, 15, .92) 75%),
-      radial-gradient(ellipse 55% 90% at 20% 40%, rgba(190, 28, 44, .55) 0%, transparent 72%),
+      linear-gradient(100deg, rgba(9, 19, 31, .16) 0%, rgba(9, 19, 31, .90) 75%),
+      radial-gradient(ellipse 55% 90% at 20% 40%, rgba(56, 189, 248, .55) 0%, transparent 72%),
       repeating-linear-gradient(
         90deg,
-        rgba(255, 200, 195, .07) 0px,
-        rgba(150, 20, 34, .24) 14px,
-        rgba(16, 4, 7, .65) 28px,
-        rgba(255, 200, 195, .07) 44px
+        rgba(224, 242, 254, .12) 0px,
+        rgba(56, 189, 248, .26) 14px,
+        rgba(6, 20, 36, .65) 28px,
+        rgba(224, 242, 254, .12) 44px
       );
   }
   .page-hero h1 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; color: #fff; }
@@ -348,13 +348,13 @@
     padding: 32px; background: var(--surface);
   }
   .role-card h2 { font-size: 1.5rem; font-weight: 700; color: #fff; }
-  .role-card .company { color: var(--coral); font-weight: 600; margin-top: 6px; }
+  .role-card .company { color: var(--accent); font-weight: 600; margin-top: 6px; }
   .role-card h3 { font-size: 1rem; margin: 28px 0 12px; color: #fff; }
   .role-card ul { padding-left: 20px; display: grid; gap: 10px; color: var(--text-2); }
-  .role-card li::marker { color: var(--coral); }
+  .role-card li::marker { color: var(--accent); }
   .facts {
     background:
-      radial-gradient(circle at 90% 10%, rgba(205, 36, 52, .32) 0%, transparent 60%),
+      radial-gradient(circle at 90% 10%, rgba(56, 189, 248, .28) 0%, transparent 60%),
       var(--surface);
     border: 1px solid var(--border-strong);
     color: var(--text); border-radius: 20px; padding: 28px;
@@ -372,8 +372,8 @@
     margin-top: 20px;
     border-top: 1px solid var(--border);
     background:
-      radial-gradient(ellipse 50% 80% at 85% 100%, rgba(165, 22, 36, .24) 0%, transparent 70%),
-      #0c0a0b;
+      radial-gradient(ellipse 50% 80% at 85% 100%, rgba(56, 189, 248, .22) 0%, transparent 70%),
+      #080f18;
     padding: 68px 0 40px;
   }
   footer h2 { font-size: clamp(1.65rem, 3.2vw, 2.2rem); font-weight: 700; color: #fff; }
@@ -387,7 +387,7 @@
     border-radius: 12px; padding: 12px 20px; font-weight: 600; font-size: .92rem;
     transition: border-color .15s, background .15s, transform .15s;
   }
-  .social:hover { background: var(--coral); border-color: var(--coral); transform: translateY(-2px); }
+  .social:hover { background: var(--accent); border-color: var(--accent); color: #041320; transform: translateY(-2px); }
   .social svg { width: 20px; height: 20px; fill: currentColor; }
   .copy {
     margin-top: 52px; padding-top: 22px;
@@ -471,7 +471,7 @@
             <div class="bento-stat">
               <div class="label">Proyek aktif di GitHub</div>
               <div>
-                <div class="big">5+ Aplikasi</div>
+                <div class="big">6+ Aplikasi</div>
                 <div class="sub">Full-stack web dengan Go, Next.js, Laravel & PostgreSQL</div>
               </div>
             </div>
@@ -664,6 +664,13 @@
       desc: 'Website pemesanan tiket bioskop online dengan alur lengkap mulai dari katalog film & jadwal tayang, pemilihan kursi, pesan makanan & minuman, hingga penerbitan tiket.',
       tags: ['Next.js', 'Golang', 'PostgreSQL'],
       repo: 'https://github.com/YoubelJansenDev/bioskop-go-project'
+    },
+    {
+      title: 'Titip. — Peminjaman Dokumen & Barang',
+      image: 'logintitip.png',
+      desc: 'Portal internal SaaS untuk peminjaman dokumen penting dan barang kantor dalam satu ruang kerja, lengkap dengan pantauan stok real-time, persetujuan admin, dan riwayat peminjaman.',
+      tags: ['Next.js', 'Golang', 'PostgreSQL'],
+      repo: 'https://github.com/YoubelJansenDev/PeminjamanDokumenBarang'
     }
   ];
   // =================================
