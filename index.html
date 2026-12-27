@@ -318,6 +318,72 @@
   }
   .project:hover .go { color: var(--accent); }
 
+  /* Tools & Skill AI Agent */
+  .agent-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  .agent-card {
+    display: flex; flex-direction: column; gap: 16px;
+    padding: 28px;
+    border-radius: 22px;
+    border: 1px solid rgba(2, 132, 199, .18);
+    background:
+      radial-gradient(ellipse 52% 85% at 96% 0%, rgba(56, 189, 248, .18) 0%, transparent 65%),
+      var(--surface);
+    box-shadow: 0 6px 20px rgba(15, 45, 82, .05);
+    text-decoration: none;
+    transition: border-color .18s, transform .18s, box-shadow .18s;
+  }
+  .agent-card:hover {
+    border-color: rgba(2, 132, 199, .48);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(15, 45, 82, .10);
+  }
+  .agent-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .agent-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .agent-icon {
+    width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(56, 189, 248, .18), rgba(2, 132, 199, .12));
+    border: 1px solid rgba(2, 132, 199, .22);
+    display: grid; place-items: center; color: var(--accent);
+  }
+  .agent-icon svg { width: 21px; height: 21px; }
+  .agent-repo {
+    font-size: .8rem; font-weight: 600; color: var(--muted);
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    word-break: break-all;
+  }
+  .agent-badge {
+    font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    background: rgba(15, 37, 64, .08); color: #0f2540;
+    border: 1px solid rgba(15, 37, 64, .12);
+    padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  .agent-card h3 { font-size: 1.28rem; font-weight: 700; color: var(--text); }
+  .agent-card p { color: var(--text-2); font-size: .94rem; line-height: 1.6; max-width: 78ch; }
+  .agent-points {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    list-style: none;
+  }
+  .agent-points li {
+    font-size: .82rem; font-weight: 500; color: var(--text-2);
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 10px;
+  }
+  .agent-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+    padding-top: 14px; margin-top: auto;
+    border-top: 1px solid var(--border);
+  }
+  .agent-card .go {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-weight: 600; font-size: .9rem; color: var(--text);
+    transition: color .15s;
+  }
+  .agent-card:hover .go { color: var(--accent); }
+
   /* Halaman Magang */
   .page-hero {
     margin-top: 28px;
@@ -419,6 +485,8 @@
     .bento-highlights { grid-template-columns: 1fr; }
     .hero-card { padding: 28px 20px 22px; border-radius: 20px; }
     .page-hero { padding: 28px 22px; }
+    .agent-tools { grid-template-columns: 1fr; }
+    .agent-card { padding: 22px; }
     .role-card { padding: 24px; }
     section.block { padding: 48px 0; }
   }
@@ -438,6 +506,7 @@
     <nav class="nav-center" aria-label="Navigasi utama">
       <a href="#beranda" data-link="beranda">Beranda</a>
       <a href="#proyek" data-scroll="proyek">Proyek</a>
+      <a href="#ai-tools" data-scroll="ai-tools">AI Tools</a>
       <a href="#magang" data-link="magang">Riwayat magang</a>
     </nav>
     <a class="nav-cta" href="#kontak">Hubungi saya</a>
@@ -479,8 +548,8 @@
             <div class="bento-stat">
               <div class="label">Proyek aktif di GitHub</div>
               <div>
-                <div class="big">7+ Aplikasi</div>
-                <div class="sub">Full-stack web &amp; mobile dengan Go, Next.js, Flutter &amp; PostgreSQL</div>
+                <div class="big">10+ Proyek</div>
+                <div class="sub">Web, mobile &amp; tools AI agent dengan Go, Next.js, Flutter &amp; TypeScript</div>
               </div>
             </div>
 
@@ -534,6 +603,17 @@
           <p>Website dan aplikasi yang sudah saya buat. Klik kartu untuk membuka repositorinya di GitHub.</p>
         </div>
         <div class="projects" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="ai-tools">
+      <div class="wrap">
+        <div class="head">
+          <span class="kicker">Open Source &amp; AI Agent</span>
+          <h2>Tools &amp; Skill AI Agent</h2>
+          <p>Repositori CLI dan skill siap pakai untuk AI Coding Agent (Antigravity, Cursor, Claude Code) maupun pipeline CI/CD.</p>
+        </div>
+        <div class="agent-tools" id="agentToolsGrid"></div>
       </div>
     </section>
   </div>
@@ -687,6 +767,36 @@
       desc: 'Aplikasi akuntan keuangan pribadi lintas platform (Mobile & Desktop) bergaya Liquid Glass untuk mencatat arus uang per kantong, auto-deduct uang jajan mingguan, dan estimasi tabungan.',
       tags: ['Flutter', 'Golang', 'PostgreSQL'],
       repo: 'https://github.com/YoubelJansenDev/MoneSa'
+    },
+    {
+      title: 'ClusterCare',
+      image: 'clustercare.jpg',
+      desc: 'Portal layanan tiket komplain unit/fasilitas dan perizinan renovasi perumahan cluster dengan 3 peran (Penghuni, Admin/PIC, Staf Departemen), 10 status transparan, dan verifikasi penyelesaian dua arah.',
+      tags: ['Next.js', 'Golang', 'PostgreSQL', 'Redis'],
+      repo: 'https://github.com/YoubelJansenDev/clustercare'
+    },
+    {
+      title: 'SiliconForge — Chip Design & EUV Lab',
+      image: 'siliconforge.jpg',
+      desc: 'Platform simulasi perancangan chip dari SiliconHDL & Verilog-2001 lengkap dengan Die Floorplan 2D, waveform GTKWave, STA & DRC/LVS sign-off, litografi EUV 13.5nm, serta benchmark & ATE Shmoo Plot.',
+      tags: ['Next.js', 'TypeScript', 'Golang', 'Verilog'],
+      repo: 'https://github.com/YoubelJansenDev/build-a-chip'
+    }
+  ];
+
+  var agentTools = [
+    {
+      title: 'SentinelUX — Security & UX Audit Engine',
+      slug: 'YoubelJansenDev/security-user-testing',
+      badge: 'SKILL.md · CLI · CI/CD',
+      desc: 'Engine audit keamanan defensif 28 poin (Runtime + SAST/SCA) dan simulasi user testing Playwright (UX, performa, aksesibilitas & audit gambar berat) yang menerbitkan 2 laporan terpisah (.md, .html, .pdf) untuk AI Coding Agent tanpa API key maupun pipeline GitHub Actions.',
+      points: [
+        'Audit Keamanan Defensif 28 Poin',
+        'Playwright UX, Core Web Vitals & Audit Gambar',
+        'Mode Agent-First (SKILL.md), API & Offline'
+      ],
+      tags: ['TypeScript', 'Node.js', 'Playwright', 'AI Agent Skill'],
+      repo: 'https://github.com/YoubelJansenDev/security-user-testing'
     }
   ];
   // =================================
@@ -729,6 +839,34 @@
     var tags = a.querySelector('.tags');
     p.tags.forEach(function (x) { var s = document.createElement('span'); s.textContent = x; tags.appendChild(s); });
     pg.appendChild(a);
+  });
+
+  var ag = document.getElementById('agentToolsGrid');
+  agentTools.forEach(function (item) {
+    var a = document.createElement('a');
+    a.className = 'agent-card';
+    a.href = item.repo; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML =
+      '<div class="agent-top">' +
+        '<div class="agent-id">' +
+          '<div class="agent-icon" aria-hidden="true">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' +
+          '</div>' +
+          '<span class="agent-repo"></span>' +
+        '</div>' +
+        '<span class="agent-badge"></span>' +
+      '</div>' +
+      '<h3></h3><p></p><ul class="agent-points"></ul>' +
+      '<div class="agent-foot"><div class="tags"></div><span class="go">Buka repositori →</span></div>';
+    a.querySelector('.agent-repo').textContent = item.slug;
+    a.querySelector('.agent-badge').textContent = item.badge;
+    a.querySelector('h3').textContent = item.title;
+    a.querySelector('p').textContent = item.desc;
+    var pts = a.querySelector('.agent-points');
+    item.points.forEach(function (pt) { var li = document.createElement('li'); li.textContent = pt; pts.appendChild(li); });
+    var tags = a.querySelector('.tags');
+    item.tags.forEach(function (x) { var s = document.createElement('span'); s.textContent = x; tags.appendChild(s); });
+    ag.appendChild(a);
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
